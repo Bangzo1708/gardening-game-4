@@ -1,0 +1,127 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: linear-gradient(180deg, #7ec8f7 0%, #a8dcf5 55%, #d9f0fb 100%);
+  color: #2b3a4a; overflow: hidden;
+}
+#app { width: 1280px; height: 800px; margin: 0 auto; display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #8fd0f8 0%, #bfe6fa 100%); box-shadow: 0 0 40px rgba(20,60,100,.35);
+  overflow: hidden; }
+.hidden { display: none !important; }
+
+/* ---------- top bar ---------- */
+#topbar { display: flex; align-items: stretch; gap: 14px; padding: 8px 14px;
+  background: linear-gradient(180deg, #fff8e1, #ffeec2); border-bottom: 3px solid #d9a441; }
+#brand { min-width: 205px; }
+#brandTitle { font-size: 21px; font-weight: 900; letter-spacing: 1px; color: #7a4a12;
+  text-shadow: 0 2px 0 #fff; white-space: nowrap; }
+#brandSub { font-size: 12px; color: #8a6a2f; font-style: italic; }
+#calendarWrap { flex: 1; }
+#calendarLabel { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #7a4a12; margin-bottom: 3px; }
+#calendarStrip { display: flex; gap: 2px; }
+.calDay { width: 22px; height: 24px; line-height: 24px; text-align: center; font-size: 11px; font-weight: 700;
+  border-radius: 5px; background: #e8f5e9; border: 1px solid #b9d8b9; color: #3d5a3d; }
+.calDay.s-summer { background: #fff3cd; border-color: #e8c96a; color: #7a5a10; }
+.calDay.s-autumn { background: #ffe0b2; border-color: #dd9a4e; color: #7a4410; }
+.calDay.s-winter { background: #dbeafe; border-color: #93b8e8; color: #2a4a7a; }
+.calDay.past { opacity: .38; }
+.calDay.today { outline: 3px solid #ff5722; outline-offset: 1px; background: #fff; transform: scale(1.12); }
+#seasonNames { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700;
+  color: #6a5220; padding: 2px 2px 0; }
+#seasonNames span { width: 25%; text-align: center; }
+#statsBox { display: flex; gap: 10px; align-items: center; }
+.stat { background: #fff; border: 2px solid #d9a441; border-radius: 10px; padding: 4px 10px;
+  text-align: center; min-width: 74px; box-shadow: 0 2px 0 rgba(0,0,0,.08); }
+.statLabel { display: block; font-size: 10px; letter-spacing: 1px; color: #9a7b2d; font-weight: 800; }
+.statValue { font-size: 17px; font-weight: 900; color: #333; }
+
+/* ---------- stage ---------- */
+#stageWrap { position: relative; flex: 1; }
+#garden { display: block; width: 1280px; height: 520px; cursor: crosshair; }
+#plotTip { position: absolute; pointer-events: none; background: rgba(30,40,20,.92); color: #fff;
+  font-size: 13px; padding: 6px 10px; border-radius: 8px; line-height: 1.45; max-width: 240px; z-index: 5; }
+#weatherBadge { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.92);
+  border: 2px solid #7fb8e0; border-radius: 20px; padding: 5px 12px; font-weight: 800; font-size: 14px;
+  color: #24507a; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+#toast { position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+  background: #2e7d32; color: #fff; font-weight: 800; font-size: 15px; padding: 8px 18px;
+  border-radius: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 6; }
+#endOverlay { position: absolute; inset: 0; background: rgba(20,40,70,.55); display: flex;
+  align-items: center; justify-content: center; z-index: 8; }
+#endCard { background: #fffdf4; border: 4px solid #d9a441; border-radius: 18px; padding: 26px 34px;
+  text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.4); min-width: 420px; }
+#endTitle { font-size: 34px; font-weight: 900; color: #7a4a12; }
+#endText { font-size: 16px; margin: 10px 0; line-height: 1.5; }
+#endStats { font-size: 15px; font-weight: 700; color: #2e7d32; margin-bottom: 14px; line-height: 1.7; }
+#againBtn { font-size: 17px; font-weight: 800; padding: 10px 22px; border-radius: 12px;
+  border: 2px solid #8a5a12; background: #ffca28; cursor: pointer; }
+#againBtn:hover { background: #ffd54f; }
+
+/* ---------- bottom bar ---------- */
+#bottombar { display: flex; gap: 10px; padding: 8px 12px 10px; background: linear-gradient(180deg, #5d4037, #4e342e);
+  color: #fff; align-items: stretch; height: 160px; flex: none; }
+.barLabel { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #ffcc80; margin-bottom: 4px; }
+.barLabel .hint { color: #bcaaa4; font-weight: 600; letter-spacing: 0; }
+#toolBar { display: flex; flex-direction: column; min-width: 168px; }
+#toolBar .toolBtn, #endDayBtn { flex: 1; }
+.toolBtn { font-family: inherit; font-size: 13px; font-weight: 800; padding: 2px 8px; margin: 1px 0;
+  border-radius: 8px; border: 2px solid #8d6e63; background: #795548; color: #fff; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; }
+.toolBtn span { font-size: 13px; }
+.toolBtn:hover { background: #8d6e63; }
+.toolBtn.active { background: #ffb300; border-color: #ff8f00; color: #3e2723; box-shadow: 0 0 0 2px #ffe082; }
+#endDayBtn { font-family: inherit; font-size: 14px; font-weight: 900; border-radius: 8px; margin-top: 3px;
+  border: 2px solid #7e57c2; background: #5e35b1; color: #fff; cursor: pointer; padding: 4px 8px; }
+#endDayBtn:hover { background: #7e57c2; }
+#seedBar { flex: 1; display: flex; flex-direction: column; }
+#seedCards { display: flex; gap: 6px; flex: 1; }
+.seedCard { flex: 1; background: #efebe9; color: #3e2723; border-radius: 10px; padding: 5px 6px;
+  cursor: pointer; border: 3px solid transparent; text-align: center; position: relative; }
+.seedCard:hover { border-color: #ffb300; }
+.seedCard.selected { border-color: #ff8f00; background: #fff8e1; box-shadow: 0 0 0 2px #ffca28; }
+.seedCard .emoji { font-size: 24px; line-height: 1; }
+.seedCard .sname { font-size: 11px; font-weight: 800; line-height: 1.2; }
+.seedCard .smeta { font-size: 10px; color: #6d4c41; white-space: nowrap; }
+.seedCard .scount { position: absolute; top: -7px; right: -5px; background: #2e7d32; color: #fff;
+  font-size: 12px; font-weight: 900; border-radius: 12px; padding: 1px 7px; border: 2px solid #fff; }
+.seedCard .seasonTag { font-size: 10px; font-weight: 800; color: #1565c0; }
+.seedCard .seasonTag.hot { color: #e65100; }
+#harvestBar { min-width: 300px; display: flex; flex-direction: column; }
+#harvestCards { display: flex; gap: 5px; flex: 1; flex-wrap: wrap; align-content: flex-start; }
+.harvestChip { background: #fff8e1; color: #3e2723; border-radius: 8px; padding: 3px 8px;
+  font-size: 12px; font-weight: 800; border: 1px solid #d7ccc8; }
+.harvestEmpty { color: #d7ccc8; font-size: 12px; font-style: italic; padding: 4px; }
+#sellBtn { font-family: inherit; font-size: 14px; font-weight: 900; padding: 6px 10px; margin-top: 4px;
+  border-radius: 8px; border: 2px solid #f9a825; background: #ffca28; color: #3e2723; cursor: pointer; }
+#sellBtn:hover { background: #ffd54f; }
+#sellBtn:disabled { opacity: .45; cursor: default; }
+#shopBar { display: flex; flex-direction: column; gap: 6px; justify-content: center; min-width: 132px; }
+#shopBtn, #helpBtn { font-family: inherit; font-size: 15px; font-weight: 900; padding: 9px 14px;
+  border-radius: 10px; border: 2px solid #ffe082; background: #ffb300; color: #3e2723; cursor: pointer;
+  white-space: nowrap; }
+#helpBtn { background: #eceff1; border-color: #b0bec5; }
+#shopBtn:hover { background: #ffd54f; }
+
+/* ---------- shop / help panels ---------- */
+#shopPanel, #helpPanel { position: absolute; inset: 0; background: rgba(20,40,70,.5); display: flex;
+  align-items: center; justify-content: center; z-index: 9; }
+#shopCard, #helpCard { background: #fffdf4; border: 4px solid #d9a441; border-radius: 16px;
+  padding: 18px 22px; width: 640px; box-shadow: 0 12px 40px rgba(0,0,0,.4); color: #3e2723; }
+#shopHead, #helpHead { display: flex; justify-content: space-between; align-items: center;
+  font-size: 20px; font-weight: 900; color: #7a4a12; }
+#shopHead button, #helpHead button { font-size: 16px; font-weight: 900; border: none; background: #eee;
+  border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+#shopSub { font-size: 13px; color: #6d4c41; margin: 6px 0 12px; font-style: italic; }
+.shopRow { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-bottom: 1px solid #e0d5c0; }
+.shopRow .emoji { font-size: 28px; }
+.shopRow .sinfo { flex: 1; }
+.shopRow .sinfo b { font-size: 15px; }
+.shopRow .sinfo div { font-size: 12px; color: #6d4c41; }
+.shopRow .sprice { font-weight: 900; font-size: 15px; }
+.buyBtn { font-family: inherit; font-weight: 900; font-size: 14px; padding: 7px 14px; border-radius: 9px;
+  border: 2px solid #2e7d32; background: #66bb6a; color: #fff; cursor: pointer; }
+.buyBtn:hover { background: #81c784; }
+.buyBtn:disabled { opacity: .4; cursor: default; }
+#helpCard ol { margin: 12px 0 12px 22px; font-size: 15px; line-height: 1.75; }
+#helpKeys { background: #f5f0dc; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Langit — Taman Terapung di Atas Awan</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brandTitle">☁️ KEBUN LANGIT</div>
+      <div id="brandSub">Taman terapung di atas awan</div>
+    </div>
+    <div id="calendarWrap">
+      <div id="calendarLabel">KALENDER MUSIM</div>
+      <div id="calendarStrip"></div>
+      <div id="seasonNames"><span>🌱 Semi</span><span>☀️ Panas</span><span>🍂 Gugur</span><span>❄️ Salju</span></div>
+    </div>
+    <div id="statsBox">
+      <div class="stat"><span class="statLabel">HARI</span><span id="dayLabel" class="statValue">1 / 28</span></div>
+      <div class="stat"><span class="statLabel">MUSIM</span><span id="seasonLabel" class="statValue">Semi</span></div>
+      <div class="stat"><span class="statLabel">KOİN</span><span id="coinsLabel" class="statValue">🪙 45</span></div>
+      <div class="stat"><span class="statLabel">TARGET</span><span id="goalLabel" class="statValue">500</span></div>
+    </div>
+  </header>
+
+  <div id="stageWrap">
+    <canvas id="garden" width="1280" height="520"></canvas>
+    <div id="plotTip" class="hidden"></div>
+    <div id="weatherBadge">☀️ Cerah</div>
+    <div id="toast" class="hidden"></div>
+    <div id="endOverlay" class="hidden">
+      <div id="endCard">
+        <div id="endTitle">PANEN RAYA!</div>
+        <div id="endText"></div>
+        <div id="endStats"></div>
+        <button id="againBtn">🔄 Berkebun Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="bottombar">
+    <div id="toolBar">
+      <div class="barLabel">ALAT <span class="hint">1–4</span></div>
+      <button class="toolBtn" data-tool="plant" title="Tanam benih (1)">🌱<span>Tanam</span></button>
+      <button class="toolBtn active" data-tool="water" title="Siram dengan gembor (2)">💧<span>Siram</span></button>
+      <button class="toolBtn" data-tool="harvest" title="Panen (3)">🧺<span>Panen</span></button>
+      <button class="toolBtn" data-tool="clear" title="Cangkul / bersihkan (4)">⛏️<span>Cangkul</span></button>
+      <button id="endDayBtn" title="Akhiri hari (Spasi)">🌙 Akhiri Hari</button>
+    </div>
+    <div id="seedBar">
+      <div class="barLabel">BENIH <span class="hint">Q / E ganti</span></div>
+      <div id="seedCards"></div>
+    </div>
+    <div id="harvestBar">
+      <div class="barLabel">HASIL PANEN</div>
+      <div id="harvestCards"></div>
+      <button id="sellBtn">💰 Jual Semua</button>
+    </div>
+    <div id="shopBar">
+      <button id="shopBtn">🛒 Toko Benih</button>
+      <button id="helpBtn">❓ Cara Main</button>
+    </div>
+  </footer>
+
+  <div id="shopPanel" class="hidden">
+    <div id="shopCard">
+      <div id="shopHead"><span>🛒 TOKO BENIH LANGIT</span><button id="shopClose">X</button></div>
+      <div id="shopSub">Benih musimnya tumbuh 2× lebih cepat &amp; laku 50% lebih mahal!</div>
+      <div id="shopList"></div>
+    </div>
+  </div>
+
+  <div id="helpPanel" class="hidden">
+    <div id="helpCard">
+      <div id="helpHead"><span>❓ CARA MAIN</span><button id="helpClose">X</button></div>
+      <ol>
+        <li><b>Pilih benih</b> di bar bawah, lalu klik bedeng kosong dengan alat <b>Tanam</b>.</li>
+        <li><b>Siram</b> tiap hari dengan gembor — tanaman kering tidak tumbuh. Hujan menyiram gratis!</li>
+        <li>Tanaman tumbuh 4 tahap. Saat berbuah, klik dengan alat <b>Panen</b>.</li>
+        <li><b>Jual panen</b> untuk koin, beli benih baru di Toko Benih.</li>
+        <li>Tanam benih <b>musimnya</b>: tumbuh 2× cepat &amp; harga jual +50%.</li>
+        <li>Kumpulkan <b>500 koin</b> sebelum Hari 28 berakhir. Musim berganti tiap 7 hari!</li>
+      </ol>
+      <div id="helpKeys">Klik bedeng • 1 Tanam • 2 Siram • 3 Panen • 4 Cangkul • Q/E ganti benih • Spasi akhiri hari</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
